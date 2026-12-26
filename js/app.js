@@ -69,6 +69,8 @@
 
   // ---- render
   $("menu").innerHTML = M.sections.map(sectionHTML).join("");
+  // rough height of each section, for the scroll bar while it is not drawn yet
+  document.querySelectorAll(".section").forEach((el) => el.style.setProperty("--tall", 170 + el.querySelectorAll(".dish").length * 88 + "px"));
   $("tabs").innerHTML = M.sections
     .map((s) => '<a class="tab" href="#' + s.id + '" data-id="' + s.id + '">' + esc(s.featured ? "Specialità" : s.it) + "</a>")
     .join("");

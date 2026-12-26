@@ -1,12 +1,14 @@
 /* "Voir sur ma table" for phones without Google/Apple AR: the camera picture with the dish on top.
  * Works with or without motion sensors, with 3D or with photos, and even if the camera is refused (plain background). */
 window.TableCamera = (function () {
+  // Android uses the photos here even if 3D was tried on the page: camera + 3D together is what freezes phones
+  function weight() { return Phone.ios || /[?&]q=/.test(location.search) ? Phone.tier : "img"; }
   function ask() { // must run inside the tap
     var D = window.DeviceOrientationEvent;
     if (D && D.requestPermission) D.requestPermission().catch(function () {}); // iPhone asks first
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error("no camera"));
-    var lite = Phone.tier === "lite" || Phone.tier === "img";
-    return navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: lite ? 960 : 1280 }, height: { ideal: lite ? 540 : 720 } } });
+    var lite = weight() !== "mid" && weight() !== "high";
+    return navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: lite ? 640 : 1280 }, height: { ideal: lite ? 480 : 720 }, frameRate: { ideal: lite ? 24 : 30 } } });
   }
   // the dish as cut-out photos, for phones that cannot draw 3D
   function photoLayer(box, slug) {
@@ -70,7 +72,7 @@ window.TableCamera = (function () {
       }).catch(function (e) { console.warn("3D " + tier + ":", e && e.message); lower(); });
     }
     say("Le plat arrive…");
-    put(Phone.tier);
+    put(weight());
   }
   return { open: open };
 })();

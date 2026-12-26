@@ -18,18 +18,20 @@ A restaurant menu where customers can see a dish in 3D, at life size, on their o
 | Device | What "Voir sur ma table" opens |
 |---|---|
 | iPhone / iPad (Safari, Chrome) | Apple AR Quick Look (`.usdz`) |
-| Android with AR (Chrome) | Our own AR viewer: the dish is placed once, then locked |
+| Strong Android with AR (Chrome) | Our own AR viewer: the dish is placed once, then locked |
 | Android browsers without WebXR | Google Scene Viewer (`-ar.glb`) |
 | **Every other phone** | The camera with the dish on top (`js/camera.js`): drag, pinch, twist. The size is approximate |
 
-"Voir en 3D" picks the best version the phone can handle, and goes down one step by itself if it is too heavy:
+"Voir en 3D" is chosen for speed first:
 
-| Version | For | Triangles |
+| Version | For | What it is |
 |---|---|---|
-| `high` | Computers and top phones | 310-410k |
-| `mid` | Normal phones | 110-185k |
-| `lite` | Weak phones, screens under 800 real pixels wide, slow connection | about 48k |
-| `img` | Phones that cannot draw 3D | none: 36 photos |
+| `img` | **All Android phones**, and phones without 3D | 36 photos around the dish: turns smoothly everywhere |
+| `lite` | Older iPhones, and Android after "Essayer la 3D complète" | about 48k triangles, no reflections |
+| `mid` | iPhones, strong Android phones after the same button | 110-185k triangles |
+| `high` | Computers | 310-410k triangles |
+
+If 3D runs below about 19 pictures a second, the page goes back to the photos by itself. Full AR on Android is only used on strong phones (8 GB memory, 8 cores, 1000+ pixels wide); others get the simple camera.
 
 To see one on any device, add `&q=lite` (or `high`, `mid`, `img`) to a dish page address.
 
@@ -64,6 +66,7 @@ The models are sculpted with code from reference photos (three.js and Blender). 
 | `js/camera.js`, `js/table-layer.js` | Simple camera for phones without AR |
 | `js/dish3d.js` | The 3D viewer |
 | `js/dist/dish3d.js` | All 3D code packed into one file; do not edit |
+| `fonts/` | The fonts (Open Font License) |
 | `images/360/` | The 36 photos of each dish |
 | `css/style.css` | Design |
 | `models/` | 3D dishes, up to five files each |
@@ -94,7 +97,7 @@ The site updates a minute or two after the change is pushed.
 
 ## Change the 3D code
 
-After a change in `js/dish3d.js`, `ar-table.js`, `table-layer.js` or `place.js`, run `sh tools/phones/build_js.sh`, then `node tools/phones/test_phones.mjs`.
+After a change in `js/dish3d.js`, `ar-table.js`, `table-layer.js` or `place.js`, run `sh tools/phones/build_js.sh`, then `node tools/phones/test_phones.mjs` (does it work?) and `node tools/phones/speed.mjs` (is it fast on a weak phone?).
 
 ## Run it on a computer
 

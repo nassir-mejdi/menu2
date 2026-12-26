@@ -10,13 +10,18 @@
   document.querySelector(".ar-cta").addEventListener("click", function () { AR.open(slug, info.title); });
   photo.src = Phone.photo(slug, 0);
 
+  var tried = false, spin = false, more = document.getElementById("more-3d"), slowTip = document.getElementById("slow-3d");
+  function photos() { status.hidden = true; photo.hidden = false; if (!spin) { spin = true; Spin.viewer(stage, slug, calm); } }
+  more.addEventListener("click", function () { more.hidden = true; status.hidden = false; show(Phone.strong ? "mid" : "lite"); });
+
   function show(tier) {
     stage.setAttribute("data-tier", tier);
-    if (tier === "img") { Phone.ok(); status.hidden = true; photo.hidden = false; return Spin.viewer(stage, slug, calm); }
+    if (tier === "img") { Phone.ok(); more.hidden = tried || !Phone.can3D; slowTip.hidden = !tried; return photos(); }
+    tried = true;
     Phone.loading(tier);
-    var down = false, lower = function (why) { if (down) return; down = true; console.warn("3D " + tier + ": " + why); photo.hidden = false; show(Phone.goLower(tier)); };
+    var down = false, lower = function (why) { if (down) return; down = true; console.warn("3D " + tier + ": " + why); photo.hidden = false; show(why === "slow" ? (Phone.goLower("lite")) : Phone.goLower(tier)); };
     Phone.code().then(function (D) {
-      return D.viewer(stage, slug, tier, calm, function () { lower("the phone ran out of graphics memory"); });
+      return D.viewer(stage, slug, tier, calm, function (why) { lower(why); });
     }).then(function () { if (down) return; status.hidden = true; photo.hidden = true; setTimeout(Phone.ok, 2500); })
       .catch(function (e) { lower(e && e.message); });
   }

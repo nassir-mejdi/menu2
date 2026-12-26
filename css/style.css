@@ -4,6 +4,12 @@
    calligraphic Italian headings, small-caps serif for dish names,
    and the Italian tricolore from the logo as the only bright accent. */
 
+/* fonts from Google Fonts (Open Font License), kept here so the page draws once */
+@font-face { font-family: "Pinyon Script"; src: url("../fonts/pinyon.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cinzel"; src: url("../fonts/cinzel.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/cormorant.woff2") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/cormorant-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+
 :root {
   --z: 1; /* page enlargement, set by js/fit.js */
   --paper: #f7f1e6;
@@ -27,7 +33,11 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+@media (pointer: fine) {
+  html { scroll-behavior: smooth; }
+  .section.featured .card { background: linear-gradient(160deg, var(--wine-2), var(--wine) 60%, #4a141d) !important; box-shadow: 0 18px 40px -18px rgba(60, 15, 22, .55); }
+}
+html { scroll-padding-top: 120px; }
 
 body {
   margin: 0;
@@ -35,11 +45,10 @@ body {
   /* soft paper grain + faint botanical sprigs in the margins */
   background-image:
     url("../images/botanical.svg"),
-    url("../images/botanical.svg"),
-    radial-gradient(ellipse at top, #fbf7ef 0%, var(--paper) 60%, var(--paper-2) 100%);
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-position: -60px 340px, calc(100% + 60px) 1400px, 0 0;
-  background-size: 260px auto, 260px auto, 100% 100%;
+    url("../images/botanical.svg");
+  background-repeat: no-repeat;
+  background-position: -60px 340px, calc(100% + 60px) 1400px;
+  background-size: 260px auto;
   background-attachment: scroll;
   color: var(--ink);
   font-family: var(--serif);
@@ -94,9 +103,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(247, 241, 230, .94);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: var(--paper);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -146,7 +153,7 @@ body {
 /* ---------- Sections ---------- */
 .menu { max-width: var(--max); margin: 0 auto; padding: 8px var(--gutter) 24px; }
 
-.section { padding: 40px 0 8px; }
+.section { padding: 40px 0 8px; content-visibility: auto; contain-intrinsic-size: auto var(--tall, 900px); } /* only the part on screen is drawn */
 .section-head { text-align: center; margin-bottom: 18px; }
 .section-title {
   font-family: var(--script);
@@ -239,13 +246,10 @@ body {
 /* ---------- Featured (Specialità) — the wine card from the printed menu ---------- */
 .section.featured .card {
   position: relative;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.08), transparent 60%),
-    linear-gradient(160deg, var(--wine-2), var(--wine) 60%, #4a141d);
+  background: var(--wine); /* plain on phones: shading and a big soft shadow stopped weak ones for seconds */
   color: var(--cream-on-wine);
   padding: 44px 28px 30px;
   border-radius: 4px;
-  box-shadow: 0 18px 40px -18px rgba(60, 15, 22, .55);
 }
 .section.featured .card::before {
   /* inner double frame */
@@ -309,7 +313,7 @@ body {
 mark { background: rgba(201, 169, 106, .35); color: inherit; padding: 0 2px; border-radius: 2px; }
 
 @media (min-width: 760px) {
-  body { font-size: 19px; background-size: 340px auto, 340px auto, 100% 100%; background-position: -40px 300px, calc(100% + 40px) 1300px, 0 0; }
+  body { font-size: 19px; background-size: 340px auto; background-position: -40px 300px, calc(100% + 40px) 1300px; }
   .section.featured .card { padding: 56px 56px 40px; }
 }
 
@@ -318,7 +322,7 @@ mark { background: rgba(201, 169, 106, .35); color: inherit; padding: 0 2px; bor
 }
 
 /* ---------- Phone in "Desktop site" mode (js/fit.js) ---------- */
-html.fit body { font-size: 18px; background-size: 260px auto, 260px auto, 100% 100%; background-position: -60px 340px, calc(100% + 60px) 1400px, 0 0; }
+html.fit body { font-size: 18px; background-size: 260px auto; background-position: -60px 340px, calc(100% + 60px) 1400px; }
 html.fit .section.featured .card { padding: 44px 28px 30px; }
 
 /* ---------- AR camera screen (js/ar.js) ---------- */

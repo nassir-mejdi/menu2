@@ -22,7 +22,8 @@ window.AR = (function () {
   const api = { mode: quickLook ? "quicklook" : sceneViewer ? "sceneviewer" : phone ? "camera" : "none", phone: phone, href, open };
   const show = () => { root.classList.toggle("has-ar", api.mode !== "none"); root.classList.toggle("has-cam", api.mode === "camera"); };
   show();
-  if (!ios && navigator.xr && navigator.maxTouchPoints > 0) {
+  // full AR (camera + table tracking + 3D at once) only on strong phones
+  if (!ios && navigator.xr && navigator.maxTouchPoints > 0 && Phone.strong) {
     navigator.xr.isSessionSupported("immersive-ar").then((ok) => {
       if (!ok) return;
       api.mode = "webxr"; show();

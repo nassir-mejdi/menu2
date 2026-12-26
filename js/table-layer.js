@@ -1,7 +1,7 @@
 // The 3D dish drawn over the camera picture, for phones without Google/Apple AR (js/camera.js).
 // The phone only tells which way it points, not where it is: the table is taken to be 45 cm below it.
 import * as THREE from "three";
-import { loadDish, roomLight, freeAll } from "./dish3d.js";
+import { loadDish, roomLight, freeAll, plain, plainLight } from "./dish3d.js";
 import { shadow } from "./ar-table.js";
 
 const HEIGHT = 0.45, NEAR = 0.16, FAR = 0.95;
@@ -17,14 +17,15 @@ export async function layer(box, slug, tier, onLost) {
     camera.aspect = box.clientWidth / box.clientHeight; camera.fov = camera.aspect < 1 ? 60 : 42; camera.updateProjectionMatrix(); dirty = true;
   }
   try {
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, tier === "lite" ? 1.5 : 2)); renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, tier === "lite" ? 1.25 : 2)); renderer.toneMapping = THREE.NeutralToneMapping;
     box.appendChild(canvas); resize(); addEventListener("resize", resize);
-    const baked = Phone.dishes[slug].baked;
-    roomLight(renderer, scene, baked ? 0.45 : 0.8, tier);
-    const lamp = new THREE.DirectionalLight("#fff0dc", baked ? 1.2 : 2.2); lamp.position.set(-0.3, 1, 0.4); scene.add(lamp);
+    const baked = Phone.dishes[slug].baked, lite = tier === "lite";
+    if (lite) plainLight(scene); else roomLight(renderer, scene, baked ? 0.45 : 0.8, tier);
+    const lamp = new THREE.DirectionalLight("#fff0dc", baked ? 1.2 : 2.2); lamp.position.set(-0.3, 1, 0.4); if (!lite) scene.add(lamp);
     camera.position.set(0, HEIGHT, 0); camera.rotation.set(-0.85, 0, 0); // like someone sitting, looking down at the plate
     plate.add(shadow()); scene.add(plate);
-    plate.add(await loadDish(slug, tier === "high" ? "mid" : tier));
+    const dish = await loadDish(slug, tier === "high" ? "mid" : tier); if (lite) plain(dish);
+    plate.add(dish);
   } catch (e) { if (dead) return new Promise(() => {}); destroy(); throw e; }
 
   const goal = camera.quaternion.clone(), ray = new THREE.Raycaster(), table = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), v = new THREE.Vector3();

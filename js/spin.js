@@ -39,11 +39,13 @@ window.Spin = (function () {
   }
   /** the 3D page without 3D */
   function viewer(stage, slug, calm) {
-    var set = frames(slug), img = stage.querySelector(".photo"), turn = 0, zoom = 1, auto = !calm, last = 0;
+    var set = frames(slug), img = stage.querySelector(".photo"), turn = 0, zoom = 1, auto = !calm;
     img.hidden = false;
-    function draw() { var s = set.at(turn); if (s && img.src !== s) img.src = s; img.style.transform = "scale(" + zoom + ")"; }
+    var due = false;
+    function paint() { due = false; var s = set.at(turn); if (s && img.src !== s) img.src = s; img.style.transform = zoom === 1 ? "" : "scale(" + zoom + ")"; }
+    function draw() { if (!due) { due = true; requestAnimationFrame(paint); } } // once per picture, however fast the finger is
     fingers(img, { start: function () { auto = false; }, drag: function (dx) { turn -= dx / stage.clientWidth * 0.8; draw(); }, pinch: function (f) { zoom = Math.min(2.5, Math.max(1, zoom * f)); draw(); } });
-    (function loop(t) { requestAnimationFrame(loop); if (auto && t - last > 140) { last = t; turn += 1 / N; draw(); } })(0);
+    var timer = setInterval(function () { if (!auto) return clearInterval(timer); if (!document.hidden && !img.hidden) { turn += 1 / N; draw(); } }, 160);
   }
   return { frames: frames, fingers: fingers, viewer: viewer };
 })();

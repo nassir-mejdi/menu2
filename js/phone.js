@@ -22,15 +22,17 @@ window.Phone = (function () {
       return size;
     } catch (e) { return 0; }
   }
+  var mem = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 0, net = navigator.connection || {};
+  var pixels = Math.min(screen.width, screen.height) * (window.devicePixelRatio || 1); // real width of the screen
+  var strong = mem >= 8 && cores >= 8 && pixels >= 1000;
   function choose() {
+    // Android phones always start with the photos: 3D froze weak ones for seconds, and a page cannot know in advance how fast a phone really is
+    if (!asked && touch && !ios) return "img";
     var size = probe();
     if (asked) return size ? asked : "img";
     if (!size) return "img";
-    var mem = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 0, net = navigator.connection || {};
-    var pixels = Math.min(screen.width, screen.height) * (window.devicePixelRatio || 1); // real width of the screen
     if (size < 4096 || net.saveData || /2g|3g/.test(net.effectiveType || "")) return "lite";
-    if (touch && (pixels < (ios ? 700 : 800) || (mem && mem <= 3) || (!ios && cores && cores <= 4))) return "lite";
-    if (touch) return mem >= 8 && pixels >= 1000 ? "high" : "mid";
+    if (ios) return pixels < 700 ? "img" : pixels < 1000 ? "lite" : "mid";
     return mem && mem <= 4 ? "mid" : "high";
   }
   var lower = function (t) { return TIERS[Math.min(TIERS.indexOf(t) + 1, 3)]; };
@@ -52,7 +54,9 @@ window.Phone = (function () {
 
   var code = null;
   return {
-    dishes: DISHES, ios: ios, touch: touch, lower: lower,
+    dishes: DISHES, ios: ios, touch: touch, strong: strong, lower: lower,
+    /** can the visitor ask for real 3D when we show photos? */
+    can3D: "WebGL2RenderingContext" in window,
     get tier() { return getTier(); },
     goLower: function (from) { tier = lower(from); store.set("dish-max", tier); return tier; },
     loading: function (t) { store.set("dish-loading", t); },
