@@ -1,0 +1,9 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
+
+/models/*.glb
+  Content-Type: model/gltf-binary
+
+/models/*.usdz
+  Content-Type: model/vnd.usdz+zip

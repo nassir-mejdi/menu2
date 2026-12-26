@@ -1,0 +1,356 @@
+/* Federico — digital menu
+   Theme taken from the restaurant's current printed card:
+   cream paper with botanical line art, deep wine panels with an ornate frame,
+   calligraphic Italian headings, small-caps serif for dish names,
+   and the Italian tricolore from the logo as the only bright accent. */
+
+:root {
+  --z: 1; /* page enlargement, set by js/fit.js */
+  --paper: #f7f1e6;
+  --paper-2: #efe6d5;
+  --ink: #2b2220;
+  --ink-soft: #6b5c55;
+  --wine: #5a1a24;
+  --wine-2: #6e2431;
+  --gold: #c9a96a;
+  --cream-on-wine: #f3e6d0;
+  --line: #d8c9ae;
+  --green: #1f7a45;
+  --red: #c0272d;
+
+  --script: "Pinyon Script", "Brush Script MT", cursive;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --caps: "Cinzel", "Trajan Pro", Georgia, serif;
+
+  --max: 720px;
+  --gutter: 16px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* soft paper grain + faint botanical sprigs in the margins */
+  background-image:
+    url("../images/botanical.svg"),
+    url("../images/botanical.svg"),
+    radial-gradient(ellipse at top, #fbf7ef 0%, var(--paper) 60%, var(--paper-2) 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: -60px 340px, calc(100% + 60px) 1400px, 0 0;
+  background-size: 260px auto, 260px auto, 100% 100%;
+  background-attachment: scroll;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  text-align: center;
+  padding: 48px var(--gutter) 28px;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.flag { display: inline-flex; gap: 0; transform: skewY(-6deg); margin-bottom: 6px; }
+.flag span { width: 14px; height: 18px; display: block; }
+.flag span:nth-child(1) { background: var(--green); }
+.flag span:nth-child(2) { background: #fff; box-shadow: inset 0 0 0 1px #e6ddd0; }
+.flag span:nth-child(3) { background: var(--red); }
+
+.brand {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 72px;
+  font-size: clamp(64px, calc(18vw / var(--z)), 96px);
+  line-height: 1;
+  margin: 0;
+  color: var(--ink);
+}
+.brand-sub {
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+}
+.ornament { width: 180px; margin: 18px auto 10px; }
+.ornament svg { width: 100%; height: auto; fill: none; stroke: var(--gold); stroke-width: 1.2; }
+.ornament circle { fill: var(--gold); stroke: none; }
+.tagline {
+  font-family: var(--script);
+  font-size: 34px;
+  color: var(--wine);
+  margin: 0;
+}
+.intro { margin: 4px 0 0; font-style: italic; color: var(--ink-soft); }
+
+/* ---------- Category tabs ---------- */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247, 241, 230, .94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.tabs-track {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px var(--gutter);
+  scrollbar-width: none;
+}
+.tabs-track::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none;
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background .2s, color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.tab:hover { border-color: var(--line); color: var(--ink); }
+.tab.active { background: var(--wine); color: var(--cream-on-wine); }
+
+/* ---------- Search ---------- */
+.search-wrap { max-width: var(--max); margin: 18px auto 0; padding: 0 var(--gutter); }
+.search {
+  display: flex; align-items: center; gap: 10px;
+  background: #fffaf2;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+.search svg { width: 18px; height: 18px; fill: none; stroke: var(--ink-soft); stroke-width: 2; flex: none; }
+.search input {
+  border: 0; outline: 0; background: transparent; width: 100%;
+  font-family: var(--serif); font-size: 18px; color: var(--ink);
+}
+.search:focus-within { border-color: var(--wine); }
+
+/* ---------- Sections ---------- */
+.menu { max-width: var(--max); margin: 0 auto; padding: 8px var(--gutter) 24px; }
+
+.section { padding: 40px 0 8px; }
+.section-head { text-align: center; margin-bottom: 18px; }
+.section-title {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 44px;
+  font-size: clamp(40px, calc(11vw / var(--z)), 54px);
+  line-height: 1.05;
+  margin: 0;
+  color: var(--wine);
+}
+.section-sub {
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 6px 0 0;
+}
+.section-note {
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 16px;
+  margin: 8px 0 0;
+}
+
+.group-title {
+  font-family: var(--caps);
+  font-size: 14px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-align: center;
+  margin: 30px 0 6px;
+  display: flex; align-items: center; gap: 14px;
+}
+.group-title::before, .group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* ---------- Dish ---------- */
+.dish { padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.dish:last-child { border-bottom: 0; }
+.dish-row { display: flex; align-items: baseline; gap: 10px; }
+.dish-name {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.dish-dots { flex: 1; border-bottom: 1px dotted #b9a789; transform: translateY(-4px); min-width: 16px; }
+.dish-price {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--wine);
+  white-space: nowrap;
+}
+.dish-price small { font-weight: 500; font-size: 14px; color: var(--ink-soft); }
+.dish-desc { margin: 4px 0 0; font-style: italic; color: var(--ink-soft); font-size: 17px; }
+.tag {
+  display: inline-block;
+  font-family: var(--caps);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--wine);
+  border: 1px solid var(--wine);
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+.ar-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ar-btn {
+  text-decoration: none; min-height: 40px;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--caps); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  background: var(--wine); color: var(--cream-on-wine);
+  border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer;
+}
+.only-ar { display: none; }
+.has-ar .only-ar { display: block; }
+.ar-btn.only-ar { display: none; }
+.has-ar .ar-btn.only-ar { display: inline-flex; }
+.has-ar .ar-btn.see-3d svg { display: none; }
+.has-ar .ar-btn.see-3d { background: transparent; color: var(--wine); box-shadow: inset 0 0 0 1px currentColor; }
+.ar-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+/* ---------- Featured (Specialità) — the wine card from the printed menu ---------- */
+.section.featured .card {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.08), transparent 60%),
+    linear-gradient(160deg, var(--wine-2), var(--wine) 60%, #4a141d);
+  color: var(--cream-on-wine);
+  padding: 44px 28px 30px;
+  border-radius: 4px;
+  box-shadow: 0 18px 40px -18px rgba(60, 15, 22, .55);
+}
+.section.featured .card::before {
+  /* inner double frame */
+  content: "";
+  position: absolute; top: 10px; right: 10px; bottom: 10px; left: 10px;
+  border: 1px solid rgba(243, 230, 208, .55);
+  outline: 1px solid rgba(243, 230, 208, .25);
+  outline-offset: 4px;
+  pointer-events: none;
+}
+.corner { position: absolute; width: 46px; height: 46px; pointer-events: none; }
+.corner svg { width: 100%; height: 100%; fill: none; stroke: var(--cream-on-wine); stroke-width: 1.2; opacity: .85; }
+.corner.tl { top: 4px; left: 4px; }
+.corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.corner.br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+.section.featured .section-title { color: var(--cream-on-wine); }
+.section.featured .section-sub { color: rgba(243, 230, 208, .7); }
+.section.featured .dish { text-align: center; border-bottom: 0; padding: 16px 0; }
+.section.featured .dish-row { justify-content: center; }
+.section.featured .dish-dots { display: none; }
+.section.featured .dish-name {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 32px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.section.featured .dish-price { color: var(--gold); font-size: 24px; }
+.section.featured .dish-price::before { content: "— "; color: rgba(243,230,208,.6); }
+.section.featured .dish-desc {
+  font-family: var(--caps);
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  line-height: 1.7;
+  color: rgba(243, 230, 208, .85);
+  max-width: 420px;
+  margin: 6px auto 0;
+}
+.section.featured .ar-btn { background: var(--cream-on-wine); color: var(--wine); }
+.has-ar .section.featured .ar-btn.see-3d { background: transparent; color: var(--cream-on-wine); }
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  padding: 24px var(--gutter) 56px;
+  max-width: var(--max);
+  margin: 0 auto;
+  color: var(--ink-soft);
+}
+.footer p { margin: 4px 0; }
+.footnote { font-style: italic; }
+.footer-brand { font-family: var(--script); font-size: 44px; color: var(--ink); margin: 18px 0 4px !important; }
+.footer a { color: var(--wine); text-decoration: none; font-weight: 600; }
+.small { font-size: 14px; margin-top: 14px !important; }
+.empty { text-align: center; color: var(--ink-soft); font-style: italic; padding: 24px; }
+
+mark { background: rgba(201, 169, 106, .35); color: inherit; padding: 0 2px; border-radius: 2px; }
+
+@media (min-width: 760px) {
+  body { font-size: 19px; background-size: 340px auto, 340px auto, 100% 100%; background-position: -40px 300px, calc(100% + 40px) 1300px, 0 0; }
+  .section.featured .card { padding: 56px 56px 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Phone in "Desktop site" mode (js/fit.js) ---------- */
+html.fit body { font-size: 18px; background-size: 260px auto, 260px auto, 100% 100%; background-position: -60px 340px, calc(100% + 60px) 1400px, 0 0; }
+html.fit .section.featured .card { padding: 44px 28px 30px; }
+
+/* ---------- AR camera screen (js/ar.js) ---------- */
+.ar-ui { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; pointer-events: none; font-family: var(--serif); }
+.ar-ui > * { position: absolute; }
+.ar-ui button { pointer-events: auto; border: 0; cursor: pointer; }
+.ar-ui [hidden] { display: none; }
+.ar-x { top: 20px; right: 16px; width: 48px; height: 48px; border-radius: 50%; background: rgba(43, 34, 32, .7); color: #fff; font-size: 30px; line-height: 1; }
+.ar-tip { left: 24px; right: 24px; top: 84px; margin: 0 auto; width: fit-content; max-width: 340px; padding: 10px 18px; border-radius: 22px; background: rgba(43, 34, 32, .78); color: #fff; font-size: 18px; text-align: center; }
+.ar-move { left: 50%; bottom: 36px; transform: translateX(-50%); white-space: nowrap; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--wine); color: var(--cream-on-wine); font-family: var(--caps); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+
+/* ---------- Camera for phones without Google/Apple AR (js/camera.js) ---------- */
+html.ar-open, html.ar-open body { overflow: hidden; }
+.ar-cam { background: #1c1715; pointer-events: auto; }
+.ar-cam.no-cam { background: radial-gradient(circle at 50% 60%, #f7efe0, #cdb996); }
+.ar-cam video, .ar-box, .ar-box canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.ar-cam video { object-fit: cover; }
+.no-cam video { display: none; }
+.ar-box { touch-action: none; overflow: hidden; }
+.ar-photo { position: absolute; left: 50%; top: 58%; width: 86vmin; -webkit-user-select: none; user-select: none; pointer-events: none; }
+.ar-cam .ar-x, .ar-cam .ar-tip, .ar-cam .ar-move { z-index: 1; }
+
+/* ---------- Small and low screens ---------- */
+@media (max-width: 340px) {
+  :root { --gutter: 12px; }
+  .section.featured .card { padding: 36px 18px 24px; }
+  .dish-name { font-size: 14px; letter-spacing: .04em; }
+  .ar-btn { padding: 8px 11px; letter-spacing: .08em; }
+}
+@media (max-width: 280px) { .dish-price small { white-space: normal; } .dish-dots { min-width: 4px; } .dish-price { white-space: normal; text-align: right; } .group-title { letter-spacing: .1em; } }
+@media (max-height: 420px) { .ar-tip { top: 14px; left: 12px; right: 72px; font-size: 15px; padding: 8px 14px; } .ar-move { bottom: 10px; } }
+
+/* simple camera: the phone cannot measure the table, so no promise about the size */
+.rough-size, .has-cam .real-size { display: none !important; }
+.has-cam .rough-size { display: block !important; }
